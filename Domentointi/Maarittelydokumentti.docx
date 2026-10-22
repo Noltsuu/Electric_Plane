@@ -1,0 +1,43 @@
+Electric Airplane – Määrittelydokumentti 
+
+Tekijät: Noel, Fuseini, Niko, Pawan | Pvm: 22.9.2026 
+
+1. Johdanto 
+
+Electric Airplane on peli, jossa pelaaja ohjaa sähkölentokonetta ja lentää eri lentoasemien välillä. Pelaajan tavoitteena on vierailla eri lentoasemilla ja suorittaa pelin tehtävä ennen kuin lentokoneen akku tyhjenee. 
+
+2. Visio 
+
+Electric Airplanen tavoitteena on luoda yksinkertainen ja mukaansatempaava lentopeli, jossa pelaajan on suunniteltava matkansa ja samalla hallittava rajallista sähköenergiaa. 
+
+Pelaajan päätavoitteena on vierailla kymmenellä eri lentoasemalla ennen kuin lentokoneen akku tyhjenee. Pelaaja saa pisteitä saavuttaessaan uusia lentoasemia.  
+
+Joillakin lentoasemilla on latauspisteitä. Niiden avulla pelaaja voi ladata lentokoneen akun ja jatkaa matkaa. 
+
+Peli kannustaa pelaajaa pohtimaan energiankulutusta, lentomatkaa ja reittisuunnittelua. Tämä tukee myös kestävän liikkumisen teemaa. 
+
+Pelissä tulee olla selkeä tavoite, ymmärrettävät ohjaimet sekä välitön palaute pelaajan toiminnasta. 
+
+3. Toiminnalliset vaatimukset 
+
+Pelaaja voi päättää 10 eri lentokentän väilillä että mihin mennä. 
+
+Peli laskee lentokenttien välisen matkan ja sähkön kulutuksen. 
+
+4. Laadulliset vaatimukset 
+
+Pelin tulee olla helppokäyttöinen.  
+
+Pelin käyttöliittymän tulee olla selkeä ja ymmärrettävä.  
+
+Pelin tulee toimia ilman merkittäviä viiveitä.  
+
+Pelin tulee antaa pelaajalle selkeä palaute toiminnasta.  
+
+Pelin tulee toimia luotettavasti ilman kaatumisia.  
+
+Pelin tulee olla helposti opittava myös uudelle pelaajalle.  
+
+Pelin tulee näyttää lentoasemien ja akun tila selkeästi. 
+
+ 
