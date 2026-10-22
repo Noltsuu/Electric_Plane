@@ -9,4 +9,3 @@
 [ ] Valikkosivu
 [ ] Pelisivu kartalla
 [ ] Loppunäyttö
-[ ] Tyylit (CSS)
