@@ -14,7 +14,7 @@ def mysql_connection():
             database=os.getenv("database"),
             password=os.getenv("password")
         )
-        # print("Database succefully connected")
+        print("Database succefully connected")
         return connection
 
     except mysql.connector.Error as error:
