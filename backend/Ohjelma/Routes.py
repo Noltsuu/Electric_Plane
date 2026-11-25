@@ -1,7 +1,7 @@
 from flask import Flask
 from database import mysql_connection
 from calculation import distance_between_airpots, calculate_battery_usage, can_fly
-from Electric_Plane.backend.Ohjelma.SQL_hakaut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport
+from SQL_hakaut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport
 
 connection = mysql_connection()
 connection.autocommit = True 
@@ -23,6 +23,11 @@ def Get_scoree(n):
     haku = get_score(n)
     return str(haku)
 
+
+@app.route('/player_exists/<n>')
+def player_existss(n):
+    haku = player_exists(n)
+    return str(haku)
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=3000)

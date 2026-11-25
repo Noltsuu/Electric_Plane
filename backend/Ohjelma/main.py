@@ -1,7 +1,7 @@
 from flask import Flask
 from database import mysql_connection
 from calculation import distance_between_airpots, calculate_battery_usage, can_fly
-from Electric_Plane.backend.Ohjelma.SQL_hakaut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport
+from SQL_hakaut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport
 
 connection = mysql_connection()
 connection.autocommit = True 
