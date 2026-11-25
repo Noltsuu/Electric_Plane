@@ -2,9 +2,13 @@ from database import mysql_connection
 from calculation import distance_between_airpots, calculate_battery_usage, can_fly
 from current_airport import current_airport
 from update_database import update_player
+from flask import Flask
 
 connection = mysql_connection()
 connection.autocommit = True 
+
+app = Flask(__name__)
+
 #########################################
 #         Arpoo random airport          #
 #########################################
@@ -145,7 +149,7 @@ def get_score(player_name):
     cursor.execute(sql, (player_name,))
     result = cursor.fetchone()
     cursor.close()
-    return result['score']
+    return result
 #########################################
 #      kattoo onko pelaaja olemassa     #
 #########################################
@@ -252,4 +256,21 @@ lentokenttien välillä.
             print("=" * 50)
 
 
-game_loop()
+#game_loop()
+@app.route('/Airport_random/<int:n>')
+def Airport_random(n):
+    haku = random_airport(n)
+    return haku
+
+@app.route('/Stats/<n>')
+def Staats(n):
+    haku = stats(n)
+    return haku
+
+@app.route('/Get_score/<n>')
+def Get_scoree(n):
+    haku = get_score(n)
+    return haku
+
+if __name__ == '__main__':
+    app.run(host='127.0.0.1', port=3000)
