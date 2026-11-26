@@ -172,11 +172,27 @@ def player_exists(name):
     return len(tulos) > 0
 
 #########################################
-#  Päivittää Buff-bensiini(Kesken!!)    #
+#      Päivittää Buff-bensiini          #
 #########################################
-def update_Buff_bensiin(player_name):
+def update_buff_bensiin(player_name):
+    score = get_score(player_name)
+    if score > 0:
+        decrease_score(player_name)
+        cursor = connection.cursor()
+        sql = "UPDATE game SET `Buff-bensiin` = `Buff-bensiin` + 1 WHERE player_name = %s"
+        cursor.execute(sql, (player_name,))
+        connection.commit()
+        cursor.close()
+    else:
+        return "sinulla ei oo tarpeeksi scorea"
+
+#########################################
+#      Tarkistaa Buff-bensiini          #
+#########################################
+def check_buff_bensiin(player_name):
     cursor = connection.cursor()
-    sql = "UPDATE game SET Buff-bensiin = + 1 WHERE player_name %s;"
+    sql = "SELECT `Buff-bensiin` FROM game WHERE player_name = %s"
     cursor.execute(sql, (player_name,))
-    connection.commit()
+    tulos = cursor.fetchone()
     cursor.close()
+    return tulos[0]
