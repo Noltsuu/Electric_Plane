@@ -1,8 +1,7 @@
 from flask import Flask
 from database import mysql_connection
 from calculation import distance_between_airpots, calculate_battery_usage, can_fly
-from SQL_hakaut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport
-
+from SQL_hakaut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport, update_Buff_bensiin
 connection = mysql_connection()
 connection.autocommit = True 
 
@@ -11,7 +10,6 @@ app = Flask(__name__)
 
 
 
-    
 #############################################
 #   Kysyyy pelaajalta haluuko lataa akua    #
 #############################################
@@ -31,7 +29,7 @@ def offer_charging(player_name, kentta):
     print(f"Akku: {akku:.0f}%")
 
     while True:
-        vastaus = input("Ladataanko lentokone?\n1. Kyllä\n2. Ei\nValinta: ").strip()
+        vastaus = input("Ladataanko lentokone?\n1. Kyllä\n2. Ei\n3. Kauppa\nValinta: ").strip()
         if vastaus == "1":
             set_battery(player_name, 100)
             decrease_score(player_name)
@@ -40,8 +38,29 @@ def offer_charging(player_name, kentta):
             break
         elif vastaus == "2":
             break
+        elif vastaus == "3":
+            Shop()
         else:
-            print("Valitse 1 tai 2.")
+            print("Valitse 1 tai 2 tai 3.")
+
+
+def Shop(player_name):
+    print("Tervetuloa kauppaan!!")
+    while True:
+        print("=" * 50)
+        vastaus = input("1. Haluatko ostaa 2x vähemmän virtaa kuluu = 1 piste" \
+        "\n2. Haluatko ostaa paremat sää olosuhteet 10% parempi sää = 1 piste" \
+        "\n3. Poistu kaupasta" \
+        "\nValinta: ")
+        print("=" * 50)
+        if vastaus == "1":
+            update_Buff_bensiin(player_name)
+        elif vastaus == "2":
+            print("2")
+        else:
+            return
+Shop("Test")
+
 
 #########################################
 #              Pää ohjema               #
@@ -137,4 +156,4 @@ lentokenttien välillä.
             print(f"Akku tällä hetkellä: {get_battery(Player_name)}")
             offer_charging(Player_name, valittu_kentta)
             print("=" * 50)
-game_loop()
+#game_loop()
