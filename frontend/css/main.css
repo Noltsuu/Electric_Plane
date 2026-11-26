@@ -1,0 +1,39 @@
+body {
+    background-color: gray;
+}
+
+#leaderboard {
+    background-color: lightgray;
+    border-color: darkblue;
+    border-width: 15px;
+    float: right;
+}
+
+#log_button_on {
+    float: left;
+    margin: 0px;
+    font-size: large;
+}
+
+#log_button_off {
+    display: none;
+}
+
+h1 {
+    margin-left: 34rem;
+}
+
+button {
+    border-radius: 10px;
+    font-size: 2rem;
+    margin: auto;
+    margin-top: 5%;
+    display: block;
+}
+
+#buttons {
+    margin: auto;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
