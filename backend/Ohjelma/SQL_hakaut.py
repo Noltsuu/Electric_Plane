@@ -148,6 +148,18 @@ def get_score(player_name):
     cursor.close()
     return result['score']
 
+#############################################
+#  Hakee pelaajien tän hekisen piste määrät #
+#############################################
+def get_all_score():
+    cursor = connection.cursor(dictionary=True)
+    sql = "SELECT player_name, score FROM game ORDER BY score DESC;"
+    cursor.execute(sql)
+    result = cursor.fetchall()
+    cursor.close()
+    print(result)
+    return result
+
 #########################################
 #      kattoo onko pelaaja olemassa     #
 #########################################
