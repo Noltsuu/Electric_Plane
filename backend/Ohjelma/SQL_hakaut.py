@@ -158,3 +158,13 @@ def player_exists(name):
     tulos = cursor.fetchall()
     cursor.close()
     return len(tulos) > 0
+
+#########################################
+#  Päivittää Buff-bensiini(Kesken!!)    #
+#########################################
+def update_Buff_bensiin(player_name):
+    cursor = connection.cursor()
+    sql = "UPDATE game SET Buff-bensiin = + 1 WHERE player_name %s;"
+    cursor.execute(sql, (player_name,))
+    connection.commit()
+    cursor.close()
