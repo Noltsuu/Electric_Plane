@@ -8,7 +8,7 @@ login_button.addEventListener("click", async function () {
     const prompt_name = prompt("Nimi")
 
     const response = await fetch(`http://127.0.0.1:3000/player_exists/${prompt_name}`)
-    console.log(response)
+    console.log(await response.text())
 })
 
 stop_button.addEventListener("click", function () {
