@@ -6,8 +6,8 @@ connection = mysql_connection()
 #    Katoo peljonko akkua kuluu matakasta   #
 #############################################
 
-def calculate_battery_usage(distance, puff):
-    return (distance / 200) *  (1 - puff / 100)
+def calculate_battery_usage(distance, Buff):
+    return (distance / 200) *  (1 - Buff / 100)
 #1% on 200km normaalisti mutta jos puff on esim 10 se niin pääsit 1% 220km
 
 def can_fly(battery, battery_used):
