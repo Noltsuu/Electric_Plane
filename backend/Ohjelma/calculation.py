@@ -10,6 +10,9 @@ def calculate_battery_usage(distance, Buff):
     return (distance / 200) *  (1 - Buff / 100)
 #1% on 200km normaalisti mutta jos puff on esim 10 se niin pääsit 1% 220km
 
+def calculate_points(distance):
+    return int(distance // 1000)
+
 def can_fly(battery, battery_used):
     return battery >= battery_used
 

@@ -1,6 +1,6 @@
 from flask import Flask
 from database import mysql_connection
-from calculation import distance_between_airpots, calculate_battery_usage, can_fly
+from calculation import distance_between_airpots, calculate_battery_usage, can_fly, calculate_points
 from SQL_haut import current_airport, player, update_player ,stats, get_battery, decrease_score, has_charging, set_battery, get_score,player_exists, random_airport, update_buff_bensiin, check_buff_bensiin
 connection = mysql_connection()
 connection.autocommit = True 
@@ -54,12 +54,12 @@ def Shop(player_name):
         "\nValinta: ")
         print("=" * 50)
         if vastaus == "1":
-            update_Buff_bensiin(player_name)
+            pass
         elif vastaus == "2":
             print("2")
         else:
             return
-Shop("Test")
+#Shop("Test")
 
 
 #########################################
@@ -132,17 +132,21 @@ lentokenttien välillä.
 
         valittu_kentta = vaihto_ehdot[valinta - 1]
         valittu_kentta_cordinaatit = (valittu_kentta['latitude_deg'], valittu_kentta['longitude_deg'])
-        akku = calculate_battery_usage(distance_between_airpots(current_airport(Player_name), valittu_kentta_cordinaatit))
-        nykyinen_akku = get_battery(Player_name)
+
+        etaisyys = distance_between_airpots(current_airport(Player_name), valittu_kentta_cordinaatit)
+        akku = calculate_battery_usage(etaisyys, check_buff_bensiin(Player_name) * 10)
+        pisteet = calculate_points(etaisyys)
+        nykyinen_akku = get_battery(Player_name) 
+    
         if not can_fly(nykyinen_akku, akku):
             print(f"Akku ei riitä! Lento vaatii {akku:.0f}%, sinulla on {nykyinen_akku:.0f}%.")
             print("Game Over") # if the battery is not enough it gives game oveer and break
             break
 
-        update_player(valittu_kentta, Player_name, akku)
+        update_player(valittu_kentta, Player_name, akku, pisteet)
 
         
-        if get_score(Player_name) >= 10: # if the player score 10 win the game
+        if get_score(Player_name) >= 100: # if the player score 10 win the game
             print("=" * 50)
             print("ONNEKSI OLKOON!".center(50))
             print("VOITIT PELIN!".center(50))
@@ -156,4 +160,4 @@ lentokenttien välillä.
             print(f"Akku tällä hetkellä: {get_battery(Player_name)}")
             offer_charging(Player_name, valittu_kentta)
             print("=" * 50)
-#game_loop()
+game_loop()
