@@ -12,27 +12,27 @@ CORS(app)
 
 @app.route('/Airport_random/<int:n>')
 def Airport_random(n):
-    haku = random_airport(n)
+    haku = SQLhaut.random_airport(n)
     return haku
 
 @app.route('/Stats/<n>')
 def Staats(n):
-    haku = stats(n)
+    haku = SQLhaut.stats(n)
     return haku
 
 @app.route('/Get_score/<n>')
 def Get_scoree(n):
-    haku = get_score(n)
+    haku = SQLhaut.get_score(n)
     return str(haku)
 
 @app.route('/Get_all_score/')
 def get_all_scoree():
-    haku = get_all_score()
+    haku = SQLhaut.get_all_score()
     return haku
 
 @app.route('/player_exists/<n>')
 def player_existss(n):
-    haku = player_exists(n)
+    haku = SQLhaut.player_exists(n)
     return str(haku)
 
 if __name__ == '__main__':
