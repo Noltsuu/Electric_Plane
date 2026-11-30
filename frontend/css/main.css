@@ -9,6 +9,10 @@ body {
     float: right;
 }
 
+h4 {
+    float: left;
+}
+
 #log_button_on {
     float: left;
     margin: 0px;
@@ -29,6 +33,10 @@ button {
     margin: auto;
     margin-top: 5%;
     display: block;
+}
+
+button:hover {
+    color: aqua;
 }
 
 #buttons {
