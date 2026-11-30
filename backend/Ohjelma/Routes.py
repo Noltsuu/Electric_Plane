@@ -1,14 +1,21 @@
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
 from database import mysql_connection
 from calculation import distance_between_airpots, calculate_battery_usage, can_fly
 from SQL_haut import SQLhaut
 
-connection = mysql_connection()
+connection = mysql_connection() 
 connection.autocommit = True 
 
 app = Flask(__name__)
 CORS(app)
+
+@app.route('/Start/<name>')
+def start(name):
+    start = SQLhaut.random_airport()[0]
+    start_airport = start["ident"]
+    tulos = SQLhaut.player(name, start_airport, 100, 0)
+    return jsonify({"Pelaaja luotu": tulos})
 
 @app.route('/Airport_random/<int:n>')
 def Airport_random(n):
