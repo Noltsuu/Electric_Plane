@@ -20,27 +20,27 @@ def start(name):
 @app.route('/Airport_random/<int:n>')
 def Airport_random(n):
     haku = SQLhaut.random_airport(n)
-    return haku
+    return jsonify(haku)
 
 @app.route('/Stats/<n>')
 def Staats(n):
     haku = SQLhaut.stats(n)
-    return haku
+    return jsonify(haku)
 
 @app.route('/Get_score/<n>')
 def Get_scoree(n):
     haku = SQLhaut.get_score(n)
-    return str(haku)
+    return jsonify(haku)
 
 @app.route('/Get_all_score/')
 def get_all_scoree():
     haku = SQLhaut.get_all_score()
-    return haku
+    return jsonify(haku)
 
 @app.route('/player_exists/<n>')
 def player_existss(n):
     haku = SQLhaut.player_exists(n)
-    return str(haku)
+    return str(haku) #älä koske
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=3000)
