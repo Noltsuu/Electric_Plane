@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from database import mysql_connection
 from calculation import distance_between_airpots, calculate_battery_usage, can_fly, calculate_points
@@ -39,6 +39,8 @@ def options(name):
     nykyinen = SQLhaut.current_airport(name) # palauttaa lan and long
 
     tulokset = []
+    if nykyinen is None:
+        return jsonify({"error": "Kenttää tai pelaajaa ei löytynyt"})
     for kohde in kohteet:
         cord = (kohde["latitude_deg"], kohde["longitude_deg"])
         distance = distance_between_airpots(nykyinen, cord)
@@ -50,10 +52,28 @@ def options(name):
 
     return jsonify(tulokset)
 
-@app.route('/fly')
+@app.route('/fly', methods=['POST'])
+def fly():
+    data = request.get_json()
+    print(data)
+    name = data['name']
+    akku_kulu = data['akku_kulu']
+
+    battery = SQLhaut.get_battery(name)
+    if battery is None:
+        return jsonify({"error": "pelaajaa ei löydy"})
+
+    if not can_fly(battery['battery'], akku_kulu):
+        return jsonify({"game_over": True, "message": "Akku loppui"})
+
+    SQLhaut.update_player({"ident": data['ident']}, name, akku_kulu, data['pisteet'])
+
+    voitto = SQLhaut.get_score(name) >= 100
+    return jsonify({"game_over": False, "won": voitto})
+
 @app.route('/charge/<name>/')
 @app.route('/shop/buff/<name>/')
-    
+
 
 @app.route('/player_exists/<n>')
 def player_existss(n):
