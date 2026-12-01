@@ -1,8 +1,8 @@
 -- --------------------------------------------------------
 -- Host:                         127.0.0.1
--- Server version:               12.3.2-MariaDB - MariaDB Server
+-- Server version:               13.0.2-MariaDB - MariaDB Server
 -- Server OS:                    Win64
--- HeidiSQL Version:             12.17.0.7270
+-- HeidiSQL Version:             12.20.0.7320
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS `airport` (
   CONSTRAINT `airport_ibfk_1` FOREIGN KEY (`iso_country`) REFERENCES `country` (`iso_country`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Dumping data for table projecti.airport: ~70 917 rows (approximately)
+-- Dumping data for table projecti.airport: ~71 653 rows (approximately)
 INSERT IGNORE INTO `airport` (`id`, `ident`, `type`, `name`, `latitude_deg`, `longitude_deg`, `elevation_ft`, `continent`, `iso_country`, `iso_region`, `municipality`, `scheduled_service`, `gps_code`, `iata_code`, `local_code`, `home_link`, `wikipedia_link`, `keywords`) VALUES
 	(6523, '00A', 'heliport', 'Total Rf Heliport', 40.07080078125, -74.93360137939453, 11, 'NA', 'US', 'US-PA', 'Bensalem', 'no', '00A', '', '00A', '', '', ''),
 	(323361, '00AA', 'small_airport', 'Aero B Ranch Airport', 38.704022, -101.473911, 3435, 'NA', 'US', 'US-KS', 'Leoti', 'no', '00AA', '', '00AA', '', '', ''),
@@ -71269,17 +71269,14 @@ CREATE TABLE IF NOT EXISTS `game` (
   `current_airport` varchar(40) NOT NULL,
   `battery` int(11) NOT NULL,
   `score` int(11) NOT NULL,
-  `Buff-bensiin` int(11) NOT NULL,
+  `Buff-sähkö` int(11) DEFAULT NULL,
+  `Buff-sää` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=103 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Dumping data for table projecti.game: ~5 rows (approximately)
-INSERT IGNORE INTO `game` (`id`, `player_name`, `current_airport`, `battery`, `score`, `Buff-bensiin`) VALUES
-	(95, 'Test', 'YTLP', 10, 99992, 0),
-	(96, 'Noel', 'CYSA', 29, 11, 0),
-	(97, 'frfr', 'FOGG', 80, 1, 0),
-	(98, 'ttt', 'EC-0021', 34, 1, 0),
-	(99, 'dad', 'SK-050', 6, 3, 0);
+-- Dumping data for table projecti.game: ~1 rows (approximately)
+INSERT IGNORE INTO `game` (`id`, `player_name`, `current_airport`, `battery`, `score`, `Buff-sähkö`, `Buff-sää`) VALUES
+	(102, 'Test', 'KS69', 18, 24, 0, 0);
 
 -- Dumping structure for table projecti.goal
 CREATE TABLE IF NOT EXISTS `goal` (
@@ -71303,15 +71300,11 @@ CREATE TABLE IF NOT EXISTS `ports` (
   KEY `airport_ident` (`airport_ident`),
   CONSTRAINT `ports_ibfk_1` FOREIGN KEY (`game_id`) REFERENCES `game` (`id`) ON DELETE CASCADE,
   CONSTRAINT `ports_ibfk_2` FOREIGN KEY (`airport_ident`) REFERENCES `airport` (`ident`)
-) ENGINE=InnoDB AUTO_INCREMENT=75 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Dumping data for table projecti.ports: ~5 rows (approximately)
+-- Dumping data for table projecti.ports: ~1 rows (approximately)
 INSERT IGNORE INTO `ports` (`id`, `game_id`, `airport_ident`, `visited`) VALUES
-	(70, 95, 'YTLP', 13),
-	(71, 96, 'CYSA', 12),
-	(72, 97, 'FOGG', 1),
-	(73, 98, 'EC-0021', 3),
-	(74, 99, 'SK-050', 3);
+	(77, 102, 'KS69', 4);
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
