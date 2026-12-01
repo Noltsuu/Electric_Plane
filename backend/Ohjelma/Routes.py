@@ -28,12 +28,31 @@ def leaderboard():
     return jsonify(haku)
 
 
+#tää arppo 6 lentokenttää mihin voit mennä tän hetkisestä paikasta ja
+#se laskee matkat jokaiseen kohteesen ja 
+#tää laskee paljonko pisteittä sat josmeet tiettyy kohteesenn 
+#tää palauttaa onko kohde small_airport,medium_airport tai Large_airport
 @app.route('/options/<name>/')
 def options(name):
     kohteet = SQLhaut.random_airport(6)
-    akku_kulu = calculate_battery_usage(name)
-    pisteet = calculate_points()
-    return jsonify({"kohteet": kohteet,"akku_kulu": akku_kulu,"pisteet": pisteet})
+    buff_sahko, Tässä_pitää_olla_jotain_koska_toi_haku_palautta_2_arvoo = SQLhaut.check_buff(name)
+    nykyinen = SQLhaut.current_airport(name) # palauttaa lan and long
+
+    tulokset = []
+    for kohde in kohteet:
+        cord = (kohde["latitude_deg"], kohde["longitude_deg"])
+        distance = distance_between_airpots(nykyinen, cord)
+        tulokset.append({
+            "kohde": kohde,
+            "akku_kulu": calculate_battery_usage(distance, buff_sahko),
+            "pisteet": calculate_points(distance),
+        })
+
+    return jsonify(tulokset)
+
+@app.route('/fly')
+@app.route('/charge/<name>/')
+@app.route('/shop/buff/<name>/')
     
 
 @app.route('/player_exists/<n>')
@@ -43,3 +62,5 @@ def player_existss(n):
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=3000)
+
+

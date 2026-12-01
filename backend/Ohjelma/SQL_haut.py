@@ -174,7 +174,7 @@ class SQLhaut:
     #########################################
     #      Päivittää Buff-sähkö             #
     #########################################
-    def update_buff_bensiin(player_name):
+    def update_sähkö(player_name):
         score = SQLhaut.get_score(player_name)
         if score > 0:
             SQLhaut.decrease_score(player_name)
@@ -195,5 +195,5 @@ class SQLhaut:
         cursor.execute(sql, (player_name,))
         tulos = cursor.fetchone()
         cursor.close()
-        return (f"Buff-sähkö: {tulos[0]}\nBuff-sää: {tulos[1]}")
+        return tulos[0] or 0, tulos[1] or 0
 
