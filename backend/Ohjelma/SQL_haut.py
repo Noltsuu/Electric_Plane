@@ -172,14 +172,14 @@ class SQLhaut:
         return len(tulos) > 0
 
     #########################################
-    #      Päivittää Buff-bensiini          #
+    #      Päivittää Buff-sähkö             #
     #########################################
     def update_buff_bensiin(player_name):
         score = SQLhaut.get_score(player_name)
         if score > 0:
             SQLhaut.decrease_score(player_name)
             cursor = connection.cursor()
-            sql = "UPDATE game SET `Buff-bensiin` = `Buff-bensiin` + 1 WHERE player_name = %s"
+            sql = "UPDATE game SET `Buff-sähkön` = `Buff-sähkö` + 1 WHERE player_name = %s"
             cursor.execute(sql, (player_name,))
             connection.commit()
             cursor.close()
@@ -187,12 +187,13 @@ class SQLhaut:
             return "sinulla ei oo tarpeeksi scorea"
 
     #########################################
-    #      Tarkistaa Buff-bensiini          #
+    #      Tarkistaa Buff-sähkö             #
     #########################################
-    def check_buff_bensiin(player_name):
+    def check_buff(player_name):
         cursor = connection.cursor()
-        sql = "SELECT `Buff-bensiin` FROM game WHERE player_name = %s"
+        sql = "SELECT `Buff-sähkö`, `Buff-sähkö` FROM game WHERE player_name = %s"
         cursor.execute(sql, (player_name,))
         tulos = cursor.fetchone()
         cursor.close()
-        return tulos[0]
+        return (f"Buff-sähkö: {tulos[0]}\nBuff-sää: {tulos[1]}")
+
