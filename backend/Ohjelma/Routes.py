@@ -91,11 +91,13 @@ def Chartger(name):
             vastaus = request.form.get('vastaus','') #tähän vastaus
             if vastaus == "True": 
                 SQLhaut.set_battery(name,100)
-                return "kone ladattu"
+                return jsonify("kone ladattu")
             if vastaus == 'False':
-                return "käyttäjä ei halunnut lataa konetta"       
+                return jsonify("käyttäjä ei halunnut lataa konetta"  )   
+        return jsonify(True)  
     else:
-        return "ei lentokenttää missä voi lataa"
+        return jsonify(False) 
+    
 @app.route('/shop/buff/<name>/')
 
 
