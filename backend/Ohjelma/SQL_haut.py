@@ -87,8 +87,12 @@ class SQLhaut:
     #########################################
     def stats(player_name=None): # katsoo Pelaajan statsit
         cursor = connection.cursor(dictionary=True)
-        sql = """SELECT game.player_name, game.current_airport, airport.name AS airport_name,
-                country.name AS country_name, game.battery, game.score
+        sql = """SELECT game.player_name, 
+                game.current_airport, 
+                airport.name AS airport_name,
+                airport.type AS airport_type,
+                country.name AS country_name, 
+                game.battery, game.score
                 FROM game
                 JOIN airport ON game.current_airport = airport.ident
                 JOIN country ON airport.iso_country = country.iso_country"""
