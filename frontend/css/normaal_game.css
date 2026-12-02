@@ -1,5 +1,6 @@
 body {
     background-image: url("../kuvat/tausta.jpeg");
+    background-size: cover;
 }
 
 #img_hidden{
@@ -10,9 +11,11 @@ img {
     width: 500px;
 } */
 
-canvas {
-    width: 500px;
-    height: 500px;
-    border-style: dashed;
-    border-color: black;
+#map {
+    height: 600px;
+    width: 1000px;
+    position: fixed;
+    bottom: 100px; 
+    left: 100px;  
+    border-radius: 20px;
 }

@@ -14,12 +14,10 @@ canva.addEventListener("mousemove", function (event) {
 }) */
 
 
-import {LeafletMap, TileLayer} from 'leaflet';
-import 'leaflet/styles.css';
+const map = L.map('map').setView([51.505, -0.09], 2);
 
-const map = new LeafletMap('map').setView([51.505, -0.09], 13);
-
-new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-	maxZoom: 19,
-	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    minZoom: 1,
+    maxZoom: 3,
+    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
