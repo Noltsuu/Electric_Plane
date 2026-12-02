@@ -126,8 +126,16 @@ class SQLhaut:
     ####################################################
     # Kattoo minkä kokoisissa lentokentissä voi lataa  #
     ####################################################
-    def has_charging(kentta):
+    
+    def has_charging(icao):
+        sql = "SELECT type FROM airport WHERE ident = %s"
+        cursor = connection.cursor(dictionary=True)  
+        cursor.execute(sql, (icao,))
+        kentta = cursor.fetchone()
+        if not kentta:
+            return False
         return kentta['type'] in ('large_airport', 'medium_airport')
+    
     #########################################
     #     PÄivittäää tän hetkisen akun     #
     #########################################
@@ -151,9 +159,9 @@ class SQLhaut:
     #############################################
     #  Hakee pelaajien tän hekisen piste määrät #
     #############################################
-    def get_all_score():
+    def get_all_score(limit=5):
         cursor = connection.cursor(dictionary=True)
-        sql = "SELECT player_name, score FROM game ORDER BY score DESC;"
+        sql = "SELECT player_name, score FROM game ORDER BY score DESC LIMIT 5;"
         cursor.execute(sql)
         result = cursor.fetchall()
         cursor.close()

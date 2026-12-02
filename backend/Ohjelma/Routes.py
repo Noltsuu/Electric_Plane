@@ -9,7 +9,7 @@ connection.autocommit = True
 
 app = Flask(__name__)
 CORS(app)
-
+#aloitus
 @app.route('/Start/<name>')
 def start(name):
     start = SQLhaut.random_airport()[0]
@@ -17,11 +17,13 @@ def start(name):
     tulos = SQLhaut.player(name, start_airport, 100, 0)
     return jsonify({"Pelaaja luotu": tulos})
 
+#Stats
 @app.route('/Stats/<n>')
 def Staats(n):
     haku = SQLhaut.stats(n)
     return jsonify(haku)
 
+#Leaderboard
 @app.route('/Leaderboard/')
 def leaderboard():
     haku = SQLhaut.get_all_score()
@@ -52,6 +54,12 @@ def options(name):
 
     return jsonify(tulokset)
 
+#sävoit lähettää tietoo tänne näin esim:
+#fetch("http://127.0.0.1:3000/fly", {
+#method: "POST",
+#headers: { "Content-Type": "application/json" },
+#body: JSON.stringify({ name: "Test", ident: "NZQN", akku_kulu: 10, pisteet: 500, lat: 60.3, lon: 24.9 })
+#})
 @app.route('/fly', methods=['POST'])
 def fly():
     data = request.get_json()
@@ -71,7 +79,23 @@ def fly():
     voitto = SQLhaut.get_score(name) >= 100
     return jsonify({"game_over": False, "won": voitto})
 
-@app.route('/charge/<name>/')
+#katsoo onko latausta vai ei
+@app.route('/charge/<name>/', methods=['POST', 'GET'])
+def Chartger(name):
+    data = SQLhaut.stats(name)
+    haku = data[0]['current_airport']
+    print(haku)
+    onko_lataust = SQLhaut.has_charging(haku)
+    if onko_lataust == True: #onko kentällä latausta vai ei
+        if request.method == 'POST':
+            vastaus = request.form.get('vastaus','') #tähän vastaus
+            if vastaus == "True": 
+                SQLhaut.set_battery(name,100)
+                return "kone ladattu"
+            if vastaus == 'False':
+                return "käyttäjä ei halunnut lataa konetta"       
+    else:
+        return "ei lentokenttää missä voi lataa"
 @app.route('/shop/buff/<name>/')
 
 
