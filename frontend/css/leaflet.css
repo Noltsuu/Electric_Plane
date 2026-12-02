@@ -1,0 +1,10 @@
+body {
+    background-image: url("../kuvat/tausta.jpeg");
+}
+
+
+/* 2. Container must have an explicit height */
+#map {
+    height: 500px;
+    width: 100%;
+}

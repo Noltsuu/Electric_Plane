@@ -2,6 +2,12 @@ body {
     background-image: url("../kuvat/tausta.jpeg");
 }
 
+#normal {
+    background-color: #FFB020;
+    color: #052E5A;
+    font-weight: bold;
+}
+
 #leaderboard {
     background-color: lightgray;
     border-color: darkblue;

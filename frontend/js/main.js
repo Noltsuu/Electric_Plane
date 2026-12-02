@@ -32,5 +32,5 @@ arcade.addEventListener("click", function () {
 normal.addEventListener("click", function () {
     console.log(location.href)
     const new_url = location.href.replace("main.html", "normal_game.html")
-    location.assign(new_url)
+    location.assign("http://localhost:10000/frontend/html/leaflet.html")
 })

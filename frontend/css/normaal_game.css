@@ -2,6 +2,17 @@ body {
     background-image: url("../kuvat/tausta.jpeg");
 }
 
+#img_hidden{
+    display: none;
+}
+/* 
 img {
     width: 500px;
+} */
+
+canvas {
+    width: 500px;
+    height: 500px;
+    border-style: dashed;
+    border-color: black;
 }
