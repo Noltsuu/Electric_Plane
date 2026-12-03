@@ -3,19 +3,11 @@ body {
     background-size: cover;
 }
 
-#img_hidden{
-    display: none;
-}
-/* 
-img {
-    width: 500px;
-} */
-
 #map {
-    height: 600px;
-    width: 1000px;
+    height: 60%;
+    width: 57%;
     position: fixed;
-    bottom: 100px; 
-    left: 100px;  
+    bottom: 10%; 
+    left: 10%;  
     border-radius: 20px;
 }

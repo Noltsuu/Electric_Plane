@@ -1,5 +1,6 @@
 body {
     background-image: url("../kuvat/tausta.jpeg");
+    background-size: cover;
 }
 
 #normal {
@@ -13,10 +14,6 @@ body {
     border-color: darkblue;
     border-width: 15px;
     float: right;
-}
-
-h4 {
-    margin: auto;
 }
 
 b {

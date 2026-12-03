@@ -1,19 +1,3 @@
-/* const canva = document.querySelector("canvas")
-const context = canva.getContext('2d')
-const map = document.querySelector("#map")
-
-window.addEventListener("load", function () {
-    context.drawImage(map, 0, 0, 300, 150)
-})
-
-canva.addEventListener("mousemove", function (event) {
-    let x = event.clientX
-    let y = event.clientY
-
-    console.log(`x = ${x}  y = ${y}`)
-}) */
-
-
 const map = L.map('map').setView([51.505, -0.09], 2);
 
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -21,3 +5,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 3,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
+
+
+window.addEventListener("load", async function () {
+    const response = await fetch(`http://127.0.0.1:3000/Stats/${localStorage.getItem("name")}`)
+    const response_json = await response.json()
+
+    console.log(response_json)
+
+    document.querySelector("#sijainti").innerHTML += `<b>${response_json[0].airport_name}</b>`
+})
