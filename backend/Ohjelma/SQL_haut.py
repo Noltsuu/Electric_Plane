@@ -3,8 +3,6 @@ from database import mysql_connection
 connection = mysql_connection()
 connection.autocommit = True 
 
-
-
 class SQLhaut:
 #########################################
 #         Arpoo random airport          #
@@ -26,14 +24,12 @@ class SQLhaut:
     #      Hakee lentokentän missä pelaaja tällä hetkellä on  #
     ###########################################################
     def current_airport(Player_name):
-        sql = f"""SELECT latitude_deg, longitude_deg FROM airport JOIN game ON game.current_airport = airport.ident WHERE player_name = '{Player_name}'"""
+        sql = "SELECT latitude_deg, longitude_deg FROM airport JOIN game ON game.current_airport = airport.ident WHERE player_name = %s"
         cursor = connection.cursor(dictionary=True)
-        cursor.execute(sql)
-        Tanhetkinen = cursor.fetchall()
+        cursor.execute(sql, (Player_name,))
+        tulos = cursor.fetchone()
         cursor.close()
-        Tanhetkinen = Tanhetkinen[0]
-        Tanhetkinen = (Tanhetkinen['latitude_deg'], Tanhetkinen['longitude_deg'])
-        return Tanhetkinen
+        return (tulos['latitude_deg'], tulos['longitude_deg'])
 
 
     #########################################
@@ -83,7 +79,7 @@ class SQLhaut:
         cursor.execute(sql, (player_name,))
         tulos = cursor.fetchone()
         cursor.close()
-        return tulos['battery']
+        return tulos
 
 
     #########################################
@@ -91,8 +87,12 @@ class SQLhaut:
     #########################################
     def stats(player_name=None): # katsoo Pelaajan statsit
         cursor = connection.cursor(dictionary=True)
-        sql = """SELECT game.player_name, game.current_airport, airport.name AS airport_name,
-                country.name AS country_name, game.battery, game.score
+        sql = """SELECT game.player_name, 
+                game.current_airport, 
+                airport.name AS airport_name,
+                airport.type AS airport_type,
+                country.name AS country_name, 
+                game.battery, game.score
                 FROM game
                 JOIN airport ON game.current_airport = airport.ident
                 JOIN country ON airport.iso_country = country.iso_country"""
@@ -126,8 +126,16 @@ class SQLhaut:
     ####################################################
     # Kattoo minkä kokoisissa lentokentissä voi lataa  #
     ####################################################
-    def has_charging(kentta):
+    
+    def has_charging(icao):
+        sql = "SELECT type FROM airport WHERE ident = %s"
+        cursor = connection.cursor(dictionary=True)  
+        cursor.execute(sql, (icao,))
+        kentta = cursor.fetchone()
+        if not kentta:
+            return False
         return kentta['type'] in ('large_airport', 'medium_airport')
+    
     #########################################
     #     PÄivittäää tän hetkisen akun     #
     #########################################
@@ -151,9 +159,9 @@ class SQLhaut:
     #############################################
     #  Hakee pelaajien tän hekisen piste määrät #
     #############################################
-    def get_all_score():
+    def get_all_score(limit=5):
         cursor = connection.cursor(dictionary=True)
-        sql = "SELECT player_name, score FROM game ORDER BY score DESC;"
+        sql = "SELECT player_name, score FROM game ORDER BY score DESC LIMIT 5;"
         cursor.execute(sql)
         result = cursor.fetchall()
         cursor.close()
@@ -174,7 +182,7 @@ class SQLhaut:
     #########################################
     #      Päivittää Buff-sähkö             #
     #########################################
-    def update_buff_bensiin(player_name):
+    def update_sähkö(player_name):
         score = SQLhaut.get_score(player_name)
         if score > 0:
             SQLhaut.decrease_score(player_name)
@@ -195,5 +203,5 @@ class SQLhaut:
         cursor.execute(sql, (player_name,))
         tulos = cursor.fetchone()
         cursor.close()
-        return (f"Buff-sähkö: {tulos[0]}\nBuff-sää: {tulos[1]}")
+        return tulos[0] or 0, tulos[1] or 0
 
