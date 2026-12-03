@@ -1,6 +1,7 @@
 body {
     background-image: url("../kuvat/tausta.jpeg");
     background-size: cover;
+    background-attachment: fixed; 
 }
 
 #normal {
@@ -10,25 +11,51 @@ body {
 }
 
 #leaderboard {
-    background-color: lightgray;
-    border-color: darkblue;
-    border-width: 15px;
-    float: right;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 18px;
+    width: 260px;
+    position: absolute;
+    top: 50px;
+    right: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-b {
+#leaderboard h3 {
+    margin: 0 0 12px 0;
     color: #12335E;
+    font-size: 1.1rem;
+}
+
+.leaderboard-lista {
     display: flex;
-    margin: auto;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-between;
+    background: #E8F4FD;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 7px;
+    font-size: 0.95rem;
+}
+
+h1 {
+    color: #12335E;
     text-align: center;
-    font-size: 3rem;
     max-width: 500px;
+    margin: auto;
+}
+
+h2 {
+    color: #17345E;
+    text-align: center;
+}
+h2, p {
+    text-align: center;
+    max-width: 500px;
+    margin: 1rem auto;
 }
 
 #log_button_on {
-    margin: 0px;
+    margin: 0;
     font-size: large;
     width: auto;
     height: auto;
@@ -36,13 +63,6 @@ b {
 
 #log_button_off {
     display: none;
-}
-
-h2 {
-    color: #17345E;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
 }
 
 button {

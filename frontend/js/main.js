@@ -46,3 +46,15 @@ normal.addEventListener("click", function () {
     const new_url = location.href.replace("main.html", "normal_game.html")
     location.assign("http://localhost:10000/frontend/html/normal_game.html")
 })
+
+fetch('http://127.0.0.1:3000/Leaderboard/')
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('leaderboard-lista').innerHTML = data
+      .slice(0, 5)
+      .map((p, i) => `<div class="leaderboard-lista">
+        <span>${i + 1}. ${p.player_name}</span>
+        <span>${p.score}</span>
+      </div>`)
+      .join('');
+  })
