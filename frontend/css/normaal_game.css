@@ -7,7 +7,35 @@ body {
     height: 60%;
     width: 57%;
     position: fixed;
-    bottom: 10%; 
-    left: 10%;  
+    bottom: 10%;
+    left: 10%;
     border-radius: 20px;
+}
+
+#divit {
+    width: 1000px;
+    white-space: nowrap;
+}
+
+#divit > div {
+  display: inline-block;
+  margin: 10px;
+}
+
+#sijainti {
+    background-color: white;
+    border-radius: 10px;
+    width: 20%;
+}
+
+#pisteytys {
+    background-color: white;
+    border-radius: 10px;
+    width: 20%;
+}
+
+#akku {
+    background-color: white;
+    border-radius: 10px;
+    width: 20%;
 }
