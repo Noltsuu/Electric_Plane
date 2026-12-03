@@ -191,8 +191,8 @@ class SQLhaut:
             cursor = connection.cursor()
             sql = "UPDATE game SET `Buff_sahko` = `Buff_sahko` + 1 WHERE player_name = %s"
             cursor.execute(sql, (player_name,))
-            tulos = connection.commit()
+            connection.commit()
             cursor.close()
-            return 
+            return True
         else:
             return "sinulla ei oo tarpeeksi scorea"
