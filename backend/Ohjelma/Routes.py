@@ -98,7 +98,10 @@ def Chartger(name):
     else:
         return jsonify(False) 
     
-@app.route('/shop/buff/<name>/')
+@app.route('/add/buff/<name>/')
+def add_buff(name):
+    update = SQLhaut.update_sähkö(name)
+    return jsonify(update)
 
 
 @app.route('/player_exists/<n>')

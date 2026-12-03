@@ -92,7 +92,9 @@ class SQLhaut:
                 airport.name AS airport_name,
                 airport.type AS airport_type,
                 country.name AS country_name, 
-                game.battery, game.score
+                game.battery, 
+                game.score,
+                game.Buff_sahko
                 FROM game
                 JOIN airport ON game.current_airport = airport.ident
                 JOIN country ON airport.iso_country = country.iso_country"""
@@ -187,21 +189,10 @@ class SQLhaut:
         if score > 0:
             SQLhaut.decrease_score(player_name)
             cursor = connection.cursor()
-            sql = "UPDATE game SET `Buff-sähkön` = `Buff-sähkö` + 1 WHERE player_name = %s"
+            sql = "UPDATE game SET `Buff_sahko` = `Buff_sahko` + 1 WHERE player_name = %s"
             cursor.execute(sql, (player_name,))
-            connection.commit()
+            tulos = connection.commit()
             cursor.close()
+            return 
         else:
             return "sinulla ei oo tarpeeksi scorea"
-
-    #########################################
-    #      Tarkistaa Buff-sähkö             #
-    #########################################
-    def check_buff(player_name):
-        cursor = connection.cursor()
-        sql = "SELECT `Buff-sähkö`, `Buff-sähkö` FROM game WHERE player_name = %s"
-        cursor.execute(sql, (player_name,))
-        tulos = cursor.fetchone()
-        cursor.close()
-        return tulos[0] or 0, tulos[1] or 0
-

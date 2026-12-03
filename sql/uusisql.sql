@@ -71269,13 +71269,13 @@ CREATE TABLE IF NOT EXISTS `game` (
   `current_airport` varchar(40) NOT NULL,
   `battery` int(11) NOT NULL,
   `score` int(11) NOT NULL,
-  `Buff-sähkö` int(11) DEFAULT NULL,
-  `Buff-sää` int(11) NOT NULL DEFAULT 0,
+  `Buff_sahko` int(11) DEFAULT NULL,
+  `Buff_saa` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=103 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 -- Dumping data for table projecti.game: ~1 rows (approximately)
-INSERT IGNORE INTO `game` (`id`, `player_name`, `current_airport`, `battery`, `score`, `Buff-sähkö`, `Buff-sää`) VALUES
+INSERT IGNORE INTO `game` (`id`, `player_name`, `current_airport`, `battery`, `score`, `Buff_sahko`, `Buff_saa`) VALUES
 	(102, 'Test', 'KS69', 18, 24, 0, 0);
 
 -- Dumping structure for table projecti.goal
