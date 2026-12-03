@@ -1,7 +1,13 @@
 body {
     background-image: url("../kuvat/tausta.jpeg");
+    background-size: cover;
 }
 
-img {
-    width: 500px;
+#map {
+    height: 60%;
+    width: 57%;
+    position: fixed;
+    bottom: 10%; 
+    left: 10%;  
+    border-radius: 20px;
 }

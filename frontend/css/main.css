@@ -1,5 +1,12 @@
 body {
     background-image: url("../kuvat/tausta.jpeg");
+    background-size: cover;
+}
+
+#normal {
+    background-color: #FFB020;
+    color: #052E5A;
+    font-weight: bold;
 }
 
 #leaderboard {
@@ -7,10 +14,6 @@ body {
     border-color: darkblue;
     border-width: 15px;
     float: right;
-}
-
-h4 {
-    margin: auto;
 }
 
 b {
