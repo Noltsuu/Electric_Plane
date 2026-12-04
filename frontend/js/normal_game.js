@@ -28,4 +28,7 @@ window.addEventListener("load", async function () {
     document.querySelector("#pisteytys").innerHTML += `<p>${response_airport_name_json[0].score} / 10</p>`
 
     document.querySelector("#akku").innerHTML += `<p>Akku ${response_airport_name_json[0].battery}%</p>`
+
+    document.querySelector("#buffs").innerHTML += `<p>Buffit</p>`
+    document.querySelector("#buffs").innerHTML += `<p id="buff_sahko">buff sähkö x1</p>`
 })
