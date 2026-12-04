@@ -36,7 +36,7 @@ stop_button.addEventListener("click", function () {
 })
 
 arcade.addEventListener("click", function () {
-    console.log(location.href)
+    /* console.log(location.href) */
     const new_url = location.href.replace("main.html", "arcade.html")
     location.assign(new_url)
 })
