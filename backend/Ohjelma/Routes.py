@@ -37,12 +37,12 @@ def leaderboard():
 @app.route('/options/<name>/')
 def options(name):
     kohteet = SQLhaut.random_airport(6)
-    buff_sahko, Tässä_pitää_olla_jotain_koska_toi_haku_palautta_2_arvoo = SQLhaut.check_buff(name)
-    nykyinen = SQLhaut.current_airport(name) # palauttaa lan and long
-
-    tulokset = []
+    tiedot = SQLhaut.stats(name)
+    buff_sahko = tiedot[0]["Buff_sahko"]
+    nykyinen = SQLhaut.current_airport(name)  # palauttaa lat and long
     if nykyinen is None:
         return jsonify({"error": "Kenttää tai pelaajaa ei löytynyt"})
+    tulokset = []
     for kohde in kohteet:
         cord = (kohde["latitude_deg"], kohde["longitude_deg"])
         distance = distance_between_airpots(nykyinen, cord)
@@ -50,8 +50,9 @@ def options(name):
             "kohde": kohde,
             "akku_kulu": calculate_battery_usage(distance, buff_sahko),
             "pisteet": calculate_points(distance),
+            "Buff_sahko": buff_sahko,
+            "distance": distance,
         })
-
     return jsonify(tulokset)
 
 #sävoit lähettää tietoo tänne näin esim:
