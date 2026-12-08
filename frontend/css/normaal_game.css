@@ -61,3 +61,16 @@ body {
     background-color: white;
     border-radius: 10px;
 }
+
+#lataus_nappi_on {
+    background-color: orange;
+    border-radius: 10px;
+    font-size: 1rem;
+    margin: auto;
+    width: 10rem;
+    height: 2rem;
+}
+
+#lataus_nappi_off {
+    display: none;
+}

@@ -8,6 +8,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 
 window.addEventListener("load", async function () {
+    const lataus = document.querySelector("#lataus_nappi_on")
     const response_airport_name = await fetch(`http://127.0.0.1:3000/Stats/${localStorage.getItem("name")}`)
     const response_airport_name_json = await response_airport_name.json()
     const response_charging_station = await fetch(`http://127.0.0.1:3000/charge/${localStorage.getItem("name")}`)
@@ -22,6 +23,7 @@ window.addEventListener("load", async function () {
         document.querySelector("#sijainti").innerHTML += `<p>${response_airport_name_json[0].current_airport} &#x2022; ${response_airport_name_json[0].country_name} &#x2022; latausasema</p>`
     } else {
         document.querySelector("#sijainti").innerHTML += `<p>${response_airport_name_json[0].current_airport} &#x2022; ${response_airport_name_json[0].country_name}</p>`
+        lataus.setAttribute("id", "lataus_nappi_off")
     }
 
     document.querySelector("#pisteytys").innerHTML += `<p>Pisteet</p>`
@@ -79,4 +81,20 @@ window.addEventListener("load", async function () {
             location.reload()
         })
     }
+
+    lataus.addEventListener("click", async function () {
+        const lataus_vastaus = await fetch(`http://127.0.0.1:3000/charge/${localStorage.getItem("name")}/`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ vastaus: `True` })
+        })
+        const lataus_vastaus_json = await lataus_vastaus.json()
+        console.log(lataus_vastaus_json)
+
+        document.querySelector("#akku").innerHTML = ``
+        document.querySelector("#akku").innerHTML += `<p>Akku ${response_airport_name_json[0].battery}%</p>`
+        document.querySelector("#pisteytys").innerHTML = ``
+        document.querySelector("#pisteytys").innerHTML += `<p>Pisteet</p>`
+        document.querySelector("#pisteytys").innerHTML += `<p>${response_airport_name_json[0].score} / 100</p>`
+    })
 })
