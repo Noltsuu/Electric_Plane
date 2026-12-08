@@ -83,18 +83,16 @@ window.addEventListener("load", async function () {
     }
 
     lataus.addEventListener("click", async function () {
-        const lataus_vastaus = await fetch(`http://127.0.0.1:3000/charge/${localStorage.getItem("name")}/`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ vastaus: `True` })
-        })
+        const lataus_vastaus = await fetch(`http://127.0.0.1:3000/lataa/${localStorage.getItem("name")}/`)
         const lataus_vastaus_json = await lataus_vastaus.json()
         console.log(lataus_vastaus_json)
 
-        document.querySelector("#akku").innerHTML = ``
-        document.querySelector("#akku").innerHTML += `<p>Akku ${response_airport_name_json[0].battery}%</p>`
-        document.querySelector("#pisteytys").innerHTML = ``
-        document.querySelector("#pisteytys").innerHTML += `<p>Pisteet</p>`
-        document.querySelector("#pisteytys").innerHTML += `<p>${response_airport_name_json[0].score} / 100</p>`
+        if (lataus_vastaus_json.laturi == true) {
+            document.querySelector("#akku").innerHTML = ""
+            document.querySelector("#akku").innerHTML += `<p>Akku 100%</p>`
+            document.querySelector("#pisteytys").innerHTML = ""
+            document.querySelector("#pisteytys").innerHTML += `<p>Pisteet</p>`
+            document.querySelector("#pisteytys").innerHTML += `<p>${response_airport_name_json[0].score - 1} / 100</p>`            
+        }
     })
 })
