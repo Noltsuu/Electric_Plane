@@ -25,7 +25,7 @@ window.addEventListener("load", async function () {
     }
 
     document.querySelector("#pisteytys").innerHTML += `<p>Pisteet</p>`
-    document.querySelector("#pisteytys").innerHTML += `<p>${response_airport_name_json[0].score} / 10</p>`
+    document.querySelector("#pisteytys").innerHTML += `<p>${response_airport_name_json[0].score} / 100</p>`
 
     document.querySelector("#akku").innerHTML += `<p>Akku ${response_airport_name_json[0].battery}%</p>`
 
@@ -38,9 +38,9 @@ window.addEventListener("load", async function () {
     console.log(valinnat_json)
     const Test = response_airport_name_json[0];
     L.circleMarker([Number(Test.latitude_deg), Number(Test.longitude_deg)], {
-        radius: 10, 
-        color: 'blue', 
-        fillColor: 'blue', 
+        radius: 10,
+        color: 'blue',
+        fillColor: 'blue',
         fillOpacity: 0.8
     }).addTo(map).bindPopup("Olet Tässää");
     for (let i = 0; i < valinnat_json.length; i++) {
@@ -51,9 +51,9 @@ window.addEventListener("load", async function () {
         p1.appendChild(t1)
         div.appendChild(p1)
         L.circleMarker([Number(valinnat_json[i].kohde.latitude_deg), Number(valinnat_json[i].kohde.longitude_deg)], {
-            radius: 8, 
-            color: 'red', 
-            fillColor: 'red', 
+            radius: 8,
+            color: 'red',
+            fillColor: 'red',
             fillOpacity: 0.8
         }).addTo(map).bindPopup(`${valinnat_json[i].kohde.airport_name}`);
 
@@ -70,8 +70,12 @@ window.addEventListener("load", async function () {
             div.appendChild(p2)
             document.querySelector("#kohteet").appendChild(div)
         }
-        div.addEventListener("click", function () {
-            console.log("moi")
+        div.addEventListener("click", async function () {
+            fetch("http://127.0.0.1:3000/fly", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: `${localStorage.getItem("name")}`, ident: `${valinnat_json[i].kohde.ident}`, akku_kulu: valinnat_json[i].kohde.akku_kulu, pisteet: valinnat_json[i].pisteet, lat: valinnat_json[i].kohde.latitude_deg, lon: valinnat_json[i].kohde.longitude_deg })
+            })
         })
     }
 })
