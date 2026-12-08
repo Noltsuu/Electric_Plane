@@ -1,6 +1,6 @@
 const login_button = document.querySelector("#log_button_on")
 const stop_button = document.querySelector("#stop")
-const arcade = document.querySelector("#arcade")
+/* const arcade = document.querySelector("#arcade") */
 const normal = document.querySelector("#normal")
 const logoff = document.querySelector("#log_button_off")
 
@@ -49,11 +49,11 @@ stop_button.addEventListener("click", function () {
     window.close()
 })
 
-arcade.addEventListener("click", function () {
+// arcade.addEventListener("click", function () {
     /* console.log(location.href) */
-    const new_url = location.href.replace("main.html", "arcade.html")
+/*     const new_url = location.href.replace("main.html", "arcade.html")
     location.assign(new_url)
-})
+}) */
 
 normal.addEventListener("click", function () {
     /* console.log(location.href) */
