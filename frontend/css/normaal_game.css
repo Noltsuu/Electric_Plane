@@ -1,76 +1,123 @@
 body {
-    background-image: url("../kuvat/tausta.jpeg");
-    background-size: cover;
-}
-
-#map {
-    height: 60%;
-    width: 57%;
-    position: fixed;
-    bottom: 10%;
-    left: 10%;
-    border-radius: 20px;
+    background: url("../kuvat/tausta.jpeg") center / cover fixed;
+    font-family: Arial, sans-serif;
+    color: #222;
 }
 
 #divit {
-    width: 1000px;
-    white-space: nowrap;
+    display: flex;
+    gap: 10px;
+    margin: 10px;
 }
 
-#divit > div {
-  display: inline-block;
-  margin: 10px;
-}
-
-#sijainti {
-    background-color: white;
+#sijainti, #pisteytys, #akku, #buffs {
+    flex: 1;
+    padding: 10px 15px;
+    background: white;
     border-radius: 10px;
-    width: 20%;
+    box-shadow: 2px 2px 8px gray;
 }
 
-#pisteytys {
-    background-color: white;
-    border-radius: 10px;
-    width: 20%;
+#divit p {
+    margin: 3px 0;
 }
 
-#akku {
-    background-color: white;
-    border-radius: 10px;
-    width: 20%;
+#sijainti p:first-child, #pisteytys p:first-child, #buffs p:first-child {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: gray;
 }
 
-#buffs {
-    background-color: white;
-    border-radius: 10px;
-    width: 20%;
+#pisteytys p:last-child, #akku p {
+    font-size: 24px;
+    font-weight: bold;
 }
 
 #buff_sahko {
-    background-color: cyan;
-    border-radius: 10px;
-    width: 50%;
+    background: cyan;
+    border-radius: 20px;
+    padding: 2px 12px;
 }
 
-#kohteet {
-    margin-left: 70%;
-    
-}
-
-.valinta {
-    background-color: white;
+#lataus_nappi_on, #buff_nappi {
+    border: none;
     border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 #lataus_nappi_on {
-    background-color: orange;
-    border-radius: 10px;
-    font-size: 1rem;
-    margin: auto;
-    width: 10rem;
-    height: 2rem;
+    background: orange;
+}
+
+#buff_nappi {
+    background: skyblue;
+}
+
+#lataus_nappi_on:hover, #buff_nappi:hover {
+    opacity: 0.8;
 }
 
 #lataus_nappi_off {
     display: none;
+}
+
+#map {
+    position: fixed;
+    left: 10%;
+    bottom: 10%;
+    width: 57%;
+    height: 60%;
+    border: 3px solid white;
+    border-radius: 15px;
+}
+
+#kohteet {
+    position: fixed;
+    top: 30%;
+    bottom: 10%;
+    left: 70%;
+    right: 15px;
+    overflow-y: auto;
+}
+
+.valinta {
+    background: white;
+    margin-bottom: 10px;
+    padding: 8px 15px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px gray;
+    cursor: pointer;
+}
+
+.valinta p {
+    margin: 3px 0;
+}
+
+.valinta p:first-child {
+    font-weight: bold;
+}
+
+.valinta:hover {
+    background: #fff3dc;
+}
+
+.kone {
+    background: none;
+    border: none;
+}
+
+.kone span {
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+.kone svg {
+    width: 30px;
+    height: 30px;
+    fill: #222;
+    stroke: white;
 }
