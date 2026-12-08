@@ -98,6 +98,7 @@ def lataa(name):
     if tiedot[0]['battery'] >= 100:
         return jsonify({"lataa": False, "täynä": True, "visti": "Akku on täynnä"})
     SQLhaut.set_battery(name, 100)
+    SQLhaut.decrease_score()
     return jsonify({"laturi": True, "akku": 100})
     
 @app.route('/add/buff/<name>/')
