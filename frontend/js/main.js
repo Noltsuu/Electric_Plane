@@ -19,7 +19,7 @@ logoff.addEventListener("click", function () {
 
 login_button.addEventListener("click", async function () {
     login_button.setAttribute("id", "log_button_off")
-    
+
     const prompt_name = prompt("Nimi")
 
     const response = await fetch(`http://127.0.0.1:3000/player_exists/${prompt_name}`)
@@ -35,7 +35,8 @@ login_button.addEventListener("click", async function () {
         if (vastaus == true) {
             const new_name = await fetch(`http://127.0.0.1:3000/Start/${prompt_name}`)
             const new_name_json = await new_name.json()
-            console.log(new_name_json)
+            logoff.setAttribute("id", "log_button_on")
+            localStorage.setItem("name", prompt_name)
         } else if (vastaus == false) {
             login_button.setAttribute("id", "log_button_on")
         }
@@ -55,19 +56,19 @@ arcade.addEventListener("click", function () {
 })
 
 normal.addEventListener("click", function () {
-    console.log(location.href)
+    /* console.log(location.href) */
     const new_url = location.href.replace("main.html", "normal_game.html")
     location.assign("http://localhost:10000/frontend/html/normal_game.html")
 })
 
 fetch('http://127.0.0.1:3000/Leaderboard/')
-  .then(res => res.json())
-  .then(data => {
-    document.getElementById('leaderboard-lista').innerHTML = data
-      .slice(0, 5)
-      .map((p, i) => `<div class="leaderboard-lista">
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('leaderboard-lista').innerHTML = data
+            .slice(0, 5)
+            .map((p, i) => `<div class="leaderboard-lista">
         <span>${i + 1}. ${p.player_name}</span>
         <span>${p.score}</span>
       </div>`)
-      .join('');
-  })
+            .join('');
+    })

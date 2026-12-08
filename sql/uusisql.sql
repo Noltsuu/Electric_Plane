@@ -71269,7 +71269,7 @@ CREATE TABLE IF NOT EXISTS `game` (
   `current_airport` varchar(40) NOT NULL,
   `battery` int(11) NOT NULL,
   `score` int(11) NOT NULL,
-  `Buff_sahko` int(11) DEFAULT NULL,
+  `Buff_sahko` int(11) DEFAULT 0,
   `Buff_saa` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=103 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;

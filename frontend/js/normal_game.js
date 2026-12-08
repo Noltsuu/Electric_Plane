@@ -12,9 +12,9 @@ window.addEventListener("load", async function () {
     const response_airport_name_json = await response_airport_name.json()
     const response_charging_station = await fetch(`http://127.0.0.1:3000/charge/${localStorage.getItem("name")}`)
     const response_charging_station_json = await response_charging_station.json()
-/* 
-    console.log(response_airport_name_json)
-    console.log(response_charging_station_json) */
+    /* 
+        console.log(response_airport_name_json)
+        console.log(response_charging_station_json) */
 
     document.querySelector("#sijainti").innerHTML += `<p>Nykyinen kenttä&#8734;</p>`
     document.querySelector("#sijainti").innerHTML += `<b>${response_airport_name_json[0].airport_name}</b>`
@@ -38,12 +38,25 @@ window.addEventListener("load", async function () {
     console.log(valinnat_json)
 
     for (let i = 0; i < valinnat_json.length; i++) {
-        document.querySelector("#kohteet").innerHTML += `<p>${i + 1}. ${valinnat_json[i].kohde.airport_name}</p>`
-        const markers = new Marker([valinnat_json[i].kohde.latitude_deg, valinnat_json[i].kohde.longitude_deg]).addTo(map)
+        const div = document.createElement("div")
+        div.setAttribute("class", "valinta")
+        const t1 = document.createTextNode(`${i + 1}. ${valinnat_json[i].kohde.airport_name}`)
+        const p1 = document.createElement("p")
+        p1.appendChild(t1)
+        div.appendChild(p1)
+        //        const markers = new Marker([valinnat_json[i].kohde.latitude_deg, valinnat_json[i].kohde.longitude_deg]).addTo(map)
         if (response_airport_name_json[0].battery > valinnat_json[i].akku_kulu) {
-            document.querySelector("#kohteet").innerHTML += `<p>${valinnat_json[i].kohde.country_name} &#x2022; ${valinnat_json[i].distance.toFixed(2)}km &#x2022; +${valinnat_json[i].pisteet}</p>`
+            const t2 = document.createTextNode(`${valinnat_json[i].kohde.country_name} • ${valinnat_json[i].distance.toFixed(2)}km • +${valinnat_json[i].pisteet} p`)
+            const p2 = document.createElement("p")
+            p2.appendChild(t2)
+            div.appendChild(p2)
+            document.querySelector("#kohteet").appendChild(div)
         } else {
-            document.querySelector("#kohteet").innerHTML += `<p>${valinnat_json[i].kohde.country_name} &#x2022; ${valinnat_json[i].distance.toFixed(2)}km &#x2022; +${valinnat_json[i].pisteet} &#x2022; akku ei riitä</p>`
+            const t2 = document.createTextNode(`${valinnat_json[i].kohde.country_name} • ${valinnat_json[i].distance.toFixed(2)}km • +${valinnat_json[i].pisteet} p • akku ei riitä`)
+            const p2 = document.createElement("p")
+            p2.appendChild(t2)
+            div.appendChild(p2)
+            document.querySelector("#kohteet").appendChild(div)
         }
     }
 })
