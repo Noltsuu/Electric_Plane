@@ -74,8 +74,9 @@ window.addEventListener("load", async function () {
             fetch("http://127.0.0.1:3000/fly", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name: `${localStorage.getItem("name")}`, ident: `${valinnat_json[i].kohde.ident}`, akku_kulu: valinnat_json[i].kohde.akku_kulu, pisteet: valinnat_json[i].pisteet, lat: valinnat_json[i].kohde.latitude_deg, lon: valinnat_json[i].kohde.longitude_deg })
+                body: JSON.stringify({ name: `${localStorage.getItem("name")}`, ident: `${valinnat_json[i].kohde.ident}`, akku_kulu: valinnat_json[i].akku_kulu, pisteet: valinnat_json[i].pisteet, lat: valinnat_json[i].kohde.latitude_deg, lon: valinnat_json[i].kohde.longitude_deg })
             })
+            location.reload()
         })
     }
 })
