@@ -23,14 +23,14 @@ login_button.addEventListener("click", async function () {
     const prompt_name = prompt("Nimi")
 
     const response = await fetch(`http://127.0.0.1:3000/player_exists/${prompt_name}`)
-    const response_text = await response.text()
+    const response_json = await response.json()
 
-    console.log(response_text)
+    console.log(response_json)
 
-    if (response_text == "True") {
+    if (response_json == true) {
         logoff.setAttribute("id", "log_button_on")
         localStorage.setItem("name", prompt_name)
-    } else if (response_text == "False") {
+    } else if (response_json == false) {
         const vastaus = confirm("Haluatko tehdä käyttäjän tällä nimellä?")
         if (vastaus == true) {
             const new_name = await fetch(`http://127.0.0.1:3000/Start/${prompt_name}`)
