@@ -39,6 +39,7 @@ window.addEventListener("load", async function () {
 
     for (let i = 0; i < valinnat_json.length; i++) {
         document.querySelector("#kohteet").innerHTML += `<p>${i + 1}. ${valinnat_json[i].kohde.airport_name}</p>`
+        const markers = new Marker([valinnat_json[i].kohde.latitude_deg, valinnat_json[i].kohde.longitude_deg]).addTo(map)
         if (response_airport_name_json[0].battery > valinnat_json[i].akku_kulu) {
             document.querySelector("#kohteet").innerHTML += `<p>${valinnat_json[i].kohde.country_name} &#x2022; ${valinnat_json[i].distance.toFixed(2)}km &#x2022; +${valinnat_json[i].pisteet}</p>`
         } else {

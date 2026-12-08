@@ -25,9 +25,22 @@ login_button.addEventListener("click", async function () {
     const response = await fetch(`http://127.0.0.1:3000/player_exists/${prompt_name}`)
     const response_text = await response.text()
 
+    console.log(response_text)
+
     if (response_text == "True") {
         logoff.setAttribute("id", "log_button_on")
         localStorage.setItem("name", prompt_name)
+    } else if (response_text == "False") {
+        const vastaus = confirm("Haluatko tehdä käyttäjän tällä nimellä?")
+        if (vastaus == true) {
+            const new_name = await fetch(`http://127.0.0.1:3000/Start/${prompt_name}`)
+            const new_name_json = await new_name.json()
+            console.log(new_name_json)
+        } else if (vastaus == false) {
+            login_button.setAttribute("id", "log_button_on")
+        }
+    } else {
+        login_button.setAttribute("id", "log_button_on")
     }
 })
 
