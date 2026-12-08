@@ -103,9 +103,8 @@ def lataa(name):
     
 @app.route('/add/buff/<name>/')
 def add_buff(name):
-    update = SQLhaut.update_sähkö(name)
+    update = SQLhaut.osta_buff(name)
     return jsonify(update)
-
 
 @app.route('/player_exists/<n>')
 def player_existss(n):

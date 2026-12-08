@@ -196,3 +196,21 @@ class SQLhaut:
             return True
         else:
             return "sinulla ei oo tarpeeksi scorea"
+
+    #########################################
+    #           Ostaa Buff-sähkön           #
+    #########################################
+    def osta_buff(player_name):
+        cursor = connection.cursor()
+        sql = """UPDATE game
+                 SET score = score - 15, 
+                 `Buff_sahko` = `Buff_sahko` + 1
+                 WHERE 
+                 player_name = %s AND score > 0"""
+        cursor.execute(sql, (player_name,))
+        onnistui = cursor.rowcount > 0
+        connection.commit()
+        cursor.close()
+        if onnistui:
+            return True
+        return "sinulla ei oo tarpeeksi scorea"
