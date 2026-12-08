@@ -36,7 +36,13 @@ window.addEventListener("load", async function () {
     const valinnat_json = await valinnat.json()
 
     console.log(valinnat_json)
-
+    const Test = response_airport_name_json[0];
+    L.circleMarker([Number(Test.latitude_deg), Number(Test.longitude_deg)], {
+        radius: 10, 
+        color: 'blue', 
+        fillColor: 'blue', 
+        fillOpacity: 0.8
+    }).addTo(map).bindPopup("Olet Tässää");
     for (let i = 0; i < valinnat_json.length; i++) {
         const div = document.createElement("div")
         div.setAttribute("class", "valinta")
@@ -44,7 +50,13 @@ window.addEventListener("load", async function () {
         const p1 = document.createElement("p")
         p1.appendChild(t1)
         div.appendChild(p1)
-        //        const markers = new Marker([valinnat_json[i].kohde.latitude_deg, valinnat_json[i].kohde.longitude_deg]).addTo(map)
+        L.circleMarker([Number(valinnat_json[i].kohde.latitude_deg), Number(valinnat_json[i].kohde.longitude_deg)], {
+            radius: 8, 
+            color: 'red', 
+            fillColor: 'red', 
+            fillOpacity: 0.8
+        }).addTo(map).bindPopup(`${valinnat_json[i].kohde.airport_name}`);
+
         if (response_airport_name_json[0].battery > valinnat_json[i].akku_kulu) {
             const t2 = document.createTextNode(`${valinnat_json[i].kohde.country_name} • ${valinnat_json[i].distance.toFixed(2)}km • +${valinnat_json[i].pisteet} p`)
             const p2 = document.createElement("p")
