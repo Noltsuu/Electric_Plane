@@ -81,23 +81,19 @@ def fly():
     return jsonify({"game_over": False, "won": voitto})
 
 #katsoo onko latausta vai ei
-@app.route('/charge/<name>/', methods=['POST', 'GET'])
+@app.route('/onko_lataus/<name>/')
 def Chartger(name):
     data = SQLhaut.stats(name)
     haku = data[0]['current_airport']
     print(haku)
     onko_lataust = SQLhaut.has_charging(haku)
     if onko_lataust == True: #onko kentällä latausta vai ei
-        if request.method == 'POST':
-            vastaus = request.form.get('vastaus','') #tähän vastaus
-            if vastaus == "True": 
-                SQLhaut.set_battery(name,100)
-                return jsonify("kone ladattu")
-            if vastaus == 'False':
-                return jsonify("käyttäjä ei halunnut lataa konetta"  )   
         return jsonify(True)  
     else:
         return jsonify(False) 
+
+@app.route('/lataa/<name>/')
+
     
 @app.route('/add/buff/<name>/')
 def add_buff(name):
