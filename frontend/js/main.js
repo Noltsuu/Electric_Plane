@@ -25,7 +25,7 @@ login_button.addEventListener("click", async function () {
     const response = await fetch(`http://127.0.0.1:3000/player_exists/${prompt_name}`)
     const response_json = await response.json()
 
-    console.log(response_json)
+    /* console.log(response_json) */
 
     if (response_json == true) {
         logoff.setAttribute("id", "log_button_on")
