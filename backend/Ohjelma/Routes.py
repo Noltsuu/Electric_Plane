@@ -108,7 +108,7 @@ def add_buff(name):
 @app.route('/player_exists/<n>')
 def player_existss(n):
     haku = SQLhaut.player_exists(n)
-    return str(haku) #älä koske
+    return jsonify(haku) 
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=3000)
