@@ -93,7 +93,12 @@ def Chartger(name):
         return jsonify(False) 
 
 @app.route('/lataa/<name>/')
-
+def lataa(name):
+    tiedot = SQLhaut.stats(name)
+    if tiedot[0]['battery'] >= 100:
+        return jsonify({"lataa": False, "täynä": True, "visti": "Akku on täynnä"})
+    SQLhaut.set_battery(name, 100)
+    return jsonify({"laturi": True, "akku": 100})
     
 @app.route('/add/buff/<name>/')
 def add_buff(name):
