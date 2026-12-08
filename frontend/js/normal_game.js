@@ -58,5 +58,8 @@ window.addEventListener("load", async function () {
             div.appendChild(p2)
             document.querySelector("#kohteet").appendChild(div)
         }
+        div.addEventListener("click", function () {
+            console.log("moi")
+        })
     }
 })
