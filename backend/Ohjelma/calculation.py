@@ -8,8 +8,6 @@ connection = mysql_connection()
 #############################################
 
 def calculate_battery_usage(distance, Buff=0):
-    if Buff == None:
-        Buff = 0
     return (distance / random.randint(600, 2000)) *  (1 - Buff / 100)
 #1% on 600-1200km normaalisti mutta jos puff on esim 10 se niin pääsit 1% 220km
 
